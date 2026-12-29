@@ -1,0 +1,77 @@
+@page
+@model ECommerceApp.Pages_Cart.IndexModel
+
+@{
+    ViewData["Title"] = "Panier";
+}
+
+<h1>Mon panier</h1>
+
+@if (!Model.Items.Any())
+{
+    <p class="text-muted">Votre panier est vide.</p>
+    <a asp-page="/Shop/Index" class="btn btn-primary">Retour à la boutique</a>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Produit</th>
+                <th>Prix</th>
+                <th style="width:160px">Quantité</th>
+                <th>Total</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@item.ImagePath" alt="@item.Name"
+                             style="width:60px; height:60px; object-fit:contain;" />
+                    }
+                </td>
+                <td>@item.Name</td>
+                <td>@item.Price.ToString("C")</td>
+                <td>
+                    <form method="post" asp-page-handler="Update" class="d-flex gap-1">
+                        <input type="hidden" name="id" value="@item.ProductId" />
+                        <input type="number" name="quantity" value="@item.Quantity" min="0"
+                               class="form-control form-control-sm" />
+                        <button type="submit" class="btn btn-sm btn-outline-primary">OK</button>
+                    </form>
+                </td>
+                <td>@item.Total.ToString("C")</td>
+                <td>
+                    <form method="post" asp-page-handler="Remove">
+                        <input type="hidden" name="id" value="@item.ProductId" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Retirer</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4" class="text-end">Total</th>
+                <th>@Model.Total.ToString("C")</th>
+                <th></th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="d-flex gap-2">
+        <a asp-page="/Shop/Index" class="btn btn-secondary">Continuer mes achats</a>
+        <form method="post" asp-page-handler="Clear">
+            <button type="submit" class="btn btn-outline-danger">Vider le panier</button>
+        </form>
+    </div>
+
+}
+
+<!-- La vue parcourt Model.Items avec un foreach et affiche une ligne par produit. Chaque bouton est un petit formulaire POST avec un asp-page-handler différent : Update, Remove ou Clear. Les champs cachés id et quantity correspondent aux paramètres des handlers : c'est le model binding. ToString("C") affiche la monnaie en dirhams. --!>

@@ -1,0 +1,78 @@
+@page
+@model ECommerceApp.Pages_Products.EditModel
+
+@{
+    ViewData["Title"] = "Modifier le produit";
+}
+
+<h1 class="mb-4"><i class="bi bi-pencil-square text-warning"></i> Modifier le produit</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="Product.Id" />
+                    <input type="hidden" asp-for="Product.ImagePath" />
+
+                    <div class="mb-3">
+                        <label asp-for="Product.Name" class="form-label"></label>
+                        <span class="text-danger">*</span>
+                        <input asp-for="Product.Name" class="form-control" />
+                        <span asp-validation-for="Product.Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Product.Category" class="form-label"></label>
+                        <span class="text-danger">*</span>
+                        <input asp-for="Product.Category" class="form-control" />
+                        <span asp-validation-for="Product.Category" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Product.Price" class="form-label"></label>
+                        <span class="text-danger">*</span>
+                        <input asp-for="Product.Price" class="form-control" />
+                        <span asp-validation-for="Product.Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Product.Stock" class="form-label"></label>
+                        <span class="text-danger">*</span>
+                        <input asp-for="Product.Stock" class="form-control" />
+                        <span asp-validation-for="Product.Stock" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label d-block">Image actuelle</label>
+                        @if (!string.IsNullOrEmpty(Model.Product.ImagePath))
+                        {
+                            <img src="@Model.Product.ImagePath" alt="@Model.Product.Name"
+                                 class="img-thumbnail mb-2" style="height:120px; object-fit:contain;" />
+                        }
+                        else
+                        {
+                            <p class="text-muted">Aucune image.</p>
+                        }
+                        <label asp-for="ImageFile" class="form-label d-block">Remplacer l'image (facultatif)</label>
+                        <input asp-for="ImageFile" type="file" class="form-control"
+                               accept=".jpg,.jpeg,.png,.webp" />
+                        <span asp-validation-for="ImageFile" class="text-danger"></span>
+                    </div>
+
+                    <p class="text-muted small"><span class="text-danger">*</span> champ obligatoire</p>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Enregistrer
+                        </button>
+                        <a asp-page="./Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Retour à la liste
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+@page
+@model ECommerceApp.Pages_Shop.IndexModel
+
+@{
+    ViewData["Title"] = "Boutique";
+}
+
+<h1>Boutique</h1>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-6">
+        <input asp-for="SearchName" class="form-control" placeholder="Rechercher par nom" />
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Filtrer</button>
+        <a asp-page="./Index" class="btn btn-secondary">Réinitialiser</a>
+    </div>
+</form>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+    @foreach (var item in Model.Products)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                @if (!string.IsNullOrEmpty(item.ImagePath))
+                {
+                    <img src="@item.ImagePath" class="card-img-top" alt="@item.Name"
+                         style="height:200px; object-fit:contain;" />
+                }
+                <div class="card-body">
+                    <h5 class="card-title">@item.Name</h5>
+                    <p class="card-text text-muted">@item.Category</p>
+                    <p class="fw-bold mb-1">@Html.DisplayFor(modelItem => item.Price)</p>
+                    <p class="small mb-0">Stock : @item.Stock</p>
+                </div>
+                <div class="card-footer bg-white">
+                    @if (item.Stock > 0)
+                    {
+                        <form method="post" asp-page-handler="AddToCart" asp-route-id="@item.Id"
+                              asp-route-SearchName="@Model.SearchName">
+                            <button type="submit" class="btn btn-success w-100">Ajouter au panier</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary w-100" disabled>Rupture de stock</button>
+                    }
+                </div>
+            </div>
+        </div>
+
+    }
+</div>
+<!---
+« Chaque carte produit contient un petit formulaire en POST, parce qu'on modifie l'état du panier. asp-page-handler="AddToCart" désigne la méthode OnPostAddToCartAsync, et asp-route-id envoie l'identifiant du produit. J'envoie aussi SearchName pour garder la recherche après l'ajout. »
+asp-route-id="item.Id" ajoute le paramètre id à l'adresse du formulaire. Pour le produit numéro 3, le HTML généré est :
+<form method="post" action="/Shop?id=3&handler=AddToCart">
+-->
